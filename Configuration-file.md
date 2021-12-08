@@ -1,4 +1,3 @@
-# Configuration file
 All required informations required in the configuration file are described below.
 It is necessary to provide at least the paths to your files on your drive in the [io] section.
 All other variables are optional and can be omited if users want to use the default settings.
