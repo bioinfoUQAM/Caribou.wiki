@@ -4,7 +4,7 @@ It is necessary to provide at least the paths to your files on your drive in the
 All other variables are optional and can be omited if users want to use the default settings.
 
 > There is a template for the configuration file where the users can change each variable for theirs. \
-> The template is located in the directory : `metagenomics_ML/eval_configs/template_config.ini`
+> The template is located in the directory : `Caribou/eval_configs/template_config.ini`
 
 ## [name]
 Names sections. \
@@ -19,12 +19,12 @@ Optional. It is used to create folders and files automatically.
 
 ## [io]
 Input and output section. \
-Required. Files for the database and the host (if there is) one as well as a folder to output the files produced by metagenomics_ML
+Required. Files for the database and the host (if there is) one as well as a folder to output the files produced by Caribou
 
 > In this section, it is recommended to give absolute paths on the drive. If not, it is possible that the program be unable to find the specified files and folders. \
 > It is also recommended to use compressed fasta files in gzip format as it will take much less space on the drive
 
-> If the scripts in the folder `metagenomics_ML/data/build_GTDB` were used to generate these files, fasta files generated will already be in compressed format and the class.csv files generated contain the following taxonomic levels : 
+> If the scripts in the folder `Caribou/data/build_GTDB` were used to generate these files, fasta files generated will already be in compressed format and the class.csv files generated contain the following taxonomic levels : 
 species","genus","family","order","class","phylum","domain".
 
 * database_seq_file
