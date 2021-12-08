@@ -1,5 +1,4 @@
-# Caribou
-Welcome to the metagenomics_ML wiki!
+Welcome to the Caribou wiki!
 
 ## Inputs
 
