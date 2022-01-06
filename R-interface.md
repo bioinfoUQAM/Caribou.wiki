@@ -1,0 +1,74 @@
+R wrapper functions are packed within the Caribou package.
+
+To use the R interface in an R script, the script must be imported into the working environment as follows :
+```
+source(path/to/Caribou/Caribou/environments/R_interface/interface.R)
+```
+
+Then, there are 2 options available:
+
+1. Running the Caribou analysis pipeline using the function `caribou(config_file)`. The argument `config_file` is the same described in the section [Configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) of this wiki.
+
+2. Using one of the 4 major functions of the pipeline to run partial or custom analysis.
+
+* build_data()
+> Extracts k-mers profiles from sequences.
+> Returns a python dictionnary containing the sequences, classes, kmers_list, ids, and taxas of the passed dataset.
+> Arguments:
+> * database fasta file
+> * host fasta file
+> * file prefix
+> * dataset name
+> * kmers_list
+> * k length
+> * full_kmers
+> * low_var_threshold
+
+* bacteria_extraction()
+> Classifies sequences into bacteria and host (or only bacteria if there is no known host) using the specified machine learning model.
+> Returns a python dictionnary containing the sequences, classes, kmers_list, ids, and taxas of the classified bacteria sequences. 
+> Arguments:
+> * metagenome_k_mers
+> * database_k_mers
+> * k length
+> * outdirs
+> * dataset
+> * classifier
+> * batch_size
+> * verbose
+> * cross-validation
+> * saving_host
+> * saving_unclassified
+> * n_jobs
+
+* classification()
+> Classifies sequences into multiple bacteria classes using the specified machine learning model.
+> Returns a python dictionnary containing the sequences, classes, kmers_list, ids, and taxas of the classified sequences by taxons.
+> Arguments:
+> * classified_data
+> * database_k_mers
+> * k length
+> * outdirs
+> * dataset
+> * classifier
+> * batch_size
+> * threshold
+> * verbose
+> * cross-validation
+> * n_jobs
+
+* outputs()
+> Creates output files and graphs.
+> Available outputs are Kronagram, Abundance table and Full report of classification
+> Arguments:
+> * database_kmers
+> * results_dir
+> * k length
+> * classifier
+> * dataset
+> * host
+> * classified_data
+> * seq_file
+> * abundance_stats
+> * kronagram
+> * full_report
