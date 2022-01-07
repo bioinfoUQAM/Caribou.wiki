@@ -3,8 +3,12 @@ Welcome to the Caribou wiki!
 ## Inputs
 
 ### Preprocessing of sequenced data
+The Caribou analysis pipeline takes as input a `.fasta` file containing sequences to be classified into bacterial species. \
+> The quality control steps following sequencing should be done according to the type of sequencing and platform used beforehand. \
 
 ### Database preparation
+
+### Configuration file
 
 ## Analysis steps
 
