@@ -16,7 +16,7 @@ Welcome to the Caribou wiki!
 
 ## Outputs
 
-There are 3 outputs possible following the analysis that can be inserted in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file):
+There are 4 possible outputs following the analysis that can be inserted in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file):
 
 * Abundance statistics
 > A tabulated file (.tsv) containing the following informations :\
