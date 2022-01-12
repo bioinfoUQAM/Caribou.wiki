@@ -5,7 +5,7 @@ To use the R interface in an R script, the script must be imported into the work
 source(path/to/Caribou/Caribou/environments/R_interface/interface.R)
 ```
 
-Then, there are 2 options available:
+Then, there are 3 options available:
 
 1. Running the Caribou analysis pipeline using the function `caribou(config_file)`. The argument `config_file` is the same described in the section [Configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) of this wiki.
 
@@ -72,3 +72,19 @@ Then, there are 2 options available:
 > * abundance_stats
 > * kronagram
 > * full_report
+
+3. Using the `simulation()` function to simulate a sequencing dataset from a `fasta` file containing bacterial genomes before using the first 2 options to analyse the data.
+
+simulation()
+> fasta
+> * PATH to a fasta file containing bacterial genomes to build simulation from
+> classes
+> * PATH to a csv file containing the classes associated to the fasta from which the simulation is built
+> genomes
+> * Integer. The number of genomes to use for simulation
+> reads
+> * Integer. The number of reads to simulate
+> type
+> * Type of Illumina sequencing to be simulated among : MiSeq, HiSeq and NovaSeq
+> prefix
+> * PATH to and filename prefix of outputed files
