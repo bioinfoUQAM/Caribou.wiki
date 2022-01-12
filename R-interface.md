@@ -75,16 +75,16 @@ Then, there are 3 options available:
 
 3. Using the `simulation()` function to simulate a sequencing dataset from a `fasta` file containing bacterial genomes before using the first 2 options to analyse the data.
 
-simulation()
-> fasta
-> * PATH to a fasta file containing bacterial genomes to build simulation from
-> classes
-> * PATH to a csv file containing the classes associated to the fasta from which the simulation is built
-> genomes
-> * Integer. The number of genomes to use for simulation
-> reads
-> * Integer. The number of reads to simulate
-> type
-> * Type of Illumina sequencing to be simulated among : MiSeq, HiSeq and NovaSeq
-> prefix
-> * PATH to and filename prefix of outputed files
+* simulation()
+> * fasta
+> ** PATH to a fasta file containing bacterial genomes to build simulation from
+> * classes
+> ** PATH to a csv file containing the classes associated to the fasta from which the simulation is built
+> * genomes
+> ** Integer. The number of genomes to use for simulation
+> * reads
+> **Integer. The number of reads to simulate
+> * type
+> **Type of Illumina sequencing to be simulated among : MiSeq, HiSeq and NovaSeq
+> * prefix
+> **PATH to and filename prefix of outputed files
