@@ -10,7 +10,7 @@ Then, there are 3 options available:
 ## Caribou analysis pipeline
 Runnnin the pipeline using the function `caribou(config_file)`. The argument `config_file` is the same described in the section [Configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) of this wiki.
 
-## Using the functions alone
+## Functions
 Using one of the 4 major functions of the pipeline to run partial or custom analysis.
 
 #### build_data()
