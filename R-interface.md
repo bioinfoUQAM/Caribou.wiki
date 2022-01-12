@@ -17,14 +17,23 @@ Using one of the 4 major functions of the pipeline to run partial or custom anal
 Extracts k-mers profiles from sequences.\
 Returns a python dictionnary containing the sequences, classes, kmers_list, ids, and taxas of the passed dataset.\
 Arguments:
-* database fasta file
-* host fasta file
-* file prefix
-* dataset name
+* file
+> String. PATH to a `fasta` file corresponding to the database or the community to analyse sequences fasta
+* host_file
+> String or None. PATH to a `fasta` file corresponding to the host sequences if there is one.\
+> Can only be used jointly with the database file
+* prefix
+> String. PATH to and filename prefix of outputed files
+* dataset
+> String. Name of the dataset.
 * kmers_list
-* k length
-* full_kmers
+> List or None. List of k-mers previously extracted in another dataset, defaults to None.\
+> This option must be used when extracting k-mers of host data or of a community after having extracted the one from the training database.
+* k
+> Integer. Length of the k-mers to extract, defaults to 4.
 * low_var_threshold
+> Float. The variance threshold that should be used to keep significatively different k-mers in profiles, defaults to 'None'.
+This parameter should be used with full_kmers = False and should be located between 0 and 1.
 
 #### bacteria_extraction()
 Classifies sequences into bacteria and host (or only bacteria if there is no known host) using the specified machine learning model.\
