@@ -109,7 +109,7 @@ Optional. Values for various options in classification steps.
 > Integer. The threshold that should be used to determine if classification to a taxonomic level should be kept or sent to the next level, defaults to 0.8. \
 > The threshold should be located between 0 and 1. The higher the value the more specific the classification will be.
 
-[outputs]
+## [outputs]
 Outputs section. \
 Optional. Values for various options for outputs.
 
