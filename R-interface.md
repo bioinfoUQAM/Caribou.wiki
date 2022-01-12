@@ -7,9 +7,11 @@ source(path/to/Caribou/Caribou/environments/R_interface/interface.R)
 
 Then, there are 3 options available:
 
-1. Running the Caribou analysis pipeline using the function `caribou(config_file)`. The argument `config_file` is the same described in the section [Configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) of this wiki.
+[Running the Caribou analysis pipeline]
+Runs the pipeline, function `caribou(config_file)`. The argument `config_file` is the same described in the section [Configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) of this wiki.
 
-2. Using one of the 4 major functions of the pipeline to run partial or custom analysis.
+[Using the functions alone]
+Using one of the 4 major functions of the pipeline to run partial or custom analysis.
 
 * build_data()
 > Extracts k-mers profiles from sequences.
