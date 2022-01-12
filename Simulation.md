@@ -25,7 +25,7 @@ optional arguments:
 ## Simulation functions
 Takes a fasta file of genomes to simulate sequencing reads.\
 Outputs an interleaved fasta of sequences.\
-The arguments should be contained in a dictionnary where the key is the parameter and the value is the value that should be used.\
+The arguments should be contained in a dictionnary where the keys are the arguments and the values should be used.\
 Arguments:
 * fasta
 > String. PATH to a fasta file containing bacterial genomes to build simulation from
