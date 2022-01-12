@@ -3,11 +3,11 @@ Welcome to the Caribou wiki!
 ## Inputs
 
 ### Preprocessing of sequenced data
-The Caribou analysis pipeline takes as input a `.fasta` file containing sequences to be classified into bacterial species.\
+The Caribou analysis pipeline takes as input a `.fasta` file containing sequences to be classified into bacterial species.
 > The quality control steps following sequencing should be done according to the type of sequencing and platform used beforehand.\
 
 ### Database preparation
-The analysis pipeline was developed and tested using the GTDB representatives database available [here](https://data.gtdb.ecogenomic.org/releases/) using release 202 (latest available on 2021-06-23). This database is a currated version of the bacterial taxonomic representatives of the NCBI taxonomy database.\
+The analysis pipeline was developed and tested using the GTDB representatives database available [here](https://data.gtdb.ecogenomic.org/releases/) using release 202 (latest available on 2021-06-23). This database is a currated version of the bacterial taxonomic representatives of the NCBI taxonomy database.
 This database can be downloaded and built using the available scripts in this package. \
 > Any other database should work for training as long as the following file formats are respected : \
 > Sequences : A `.fasta` file containing the same sequence IDs as the sequences present in the class file which can be gziped or not \
@@ -19,12 +19,13 @@ Another `.fasta` and `.csv` files can also be given if there is a known host whi
 A configuration file is necessary to run the Caribou analysis pipeline. This file regroups all user input necessary and is described in details in the section [Configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file).
 
 ## Analysis steps
-The Caribou analysis pipeline regroups 3 main steps for analysis. \
+The Caribou analysis pipeline regroups 3 main steps for analysis.
+
 These steps are designed to be used one after the other using the `Caribou.py` which implements the pipeline but any particular function or step can be used alone by importing it in another script.
 
 ### K-mers profile extraction
 In this section, the inputed sequences are transformed into k-mers collections profiles.
-Each k-mers of lenght k is stored into two files into the `outputs/community` folder specified by the user under the created `data` folder.\
+Each k-mers of lenght k is stored into two files into the `outputs/community` folder specified by the user under the created `data` folder.
 > * An `hdf5` file containing a table of the k-mers in the columns and the sequences IDs in the rows.
 > * A `.npz` file containing a numpy array of the data associated with the k-mers profile
 
@@ -42,7 +43,8 @@ This step is performed on all inputed data and is necessary for further analysis
 ### Binary classification of bacteria and host sequences
 Here, the extracted k-mers profiles are used to train a machine-learning model to extract the sequences that can be identified as bacteria and can be compared to a host-removal step in classical analysis pipelines.
 
-If host files supplied in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) the host and bacteria sequences will be classified in this step using the default method if no other is supplied in the config file. The host sequences will be removed as well as any other sequences that cannot be classified as bacteria.\
+If host files supplied in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) the host and bacteria sequences will be classified in this step using the default method if no other is supplied in the config file. The host sequences will be removed as well as any other sequences that cannot be classified as bacteria.
+
 If there is no host file supplied, bacterias will be identified and extracted to only keep sequences that were classified as bacteria.
 
 The accuracy of the classification depends greatly on the database used and it is recommended to use the GTDB representatives in the latest release available as described before.
@@ -98,6 +100,6 @@ The script is described on the page [R interface](https://github.com/bioinfoUQAM
 There is a possibility of creating simulated sequencing data using the [InSilicoSeq](https://insilicoseq.readthedocs.io/en/latest/) package for python. The script can be used alone through Unix command line interface or the functions can be called from another script.
 
 ### Potential upgrades in future releases
-* MAGs discovery using clustering methods\
-* Classification refinement\
-* Extraction of significative k-mers profile using Kevolve methods\
+* MAGs discovery using clustering methods
+* Classification refinement
+* Extraction of significative k-mers profile using Kevolve methods
