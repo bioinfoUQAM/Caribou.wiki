@@ -51,7 +51,7 @@ Arguments:
 * dataset
 > String. Name of the dataset.
 * classifier
-> String. Name of the classifier to use, defaults to "deeplstm".
+> String. Name of the classifier to use, defaults to "attention".
 * batch_size
 > Integer. The size of the batches to be used, defaults to 32. \
 > The classifiers will be trained by using only parts of the data at one time. \
