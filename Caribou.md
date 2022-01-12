@@ -42,19 +42,27 @@ This step is performed on all inputed data and is necessary for further analysis
 ### Binary classification of bacteria and host sequences
 Here, the extracted k-mers profiles are used to train a machine-learning model to extract the sequences that can be identified as bacteria and can be compared to a host-removal step in classical analysis pipelines.
 
-If host files are supplied in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) the host and bacteria sequences will be classified in this step using the default method if no other is supplied in the config file. The host sequences will be removed as well as any other sequences that cannot be classified as bacteria.\
+If host files supplied in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) the host and bacteria sequences will be classified in this step using the default method if no other is supplied in the config file. The host sequences will be removed as well as any other sequences that cannot be classified as bacteria.\
 If there is no host file supplied, bacterias will be identified and extracted to only keep sequences that were classified as bacteria.
 
 The accuracy of the classification depends greatly on the database used and it is recommended to use the GTDB representatives in the latest release available as described before.
 
-> It is possible to reuse this analysis step to train and extract other taxas for analysis if wanted (ex:fungi instead of bacteria). But this feature was not implemented _per se_ and was not tested specifically.
+The pretrained models available in this package were trained using the GTDB taxonomy representatives version 202 and can be used directly for both classification with (squash sequences) and without host. Should the user want to use another database or version of the GTDB taxonomy, there will be a training step which can vary in time and computing ressources needed according to its size and the length of the k-mers used.
+
+> It is possible to reuse this analysis step to train and extract other taxas for analysis if wanted (ex: fungi, virus, protists, a specific bacterial taxa, etc.). But this feature was not implemented _per se_ and was not tested specifically.
 
 At the end of this step, the k-mers profiles for sequences identified as bacteria are extracted to a new `hdf5` file and their associated data to a new `.npz` data file to keep track of every step if needed by the user.
 
 Any sequence classified as host or unknown in this step will be remove from the k-mers profile. If the user wants to keep this data, it must be specified in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file).
 
 ### Multiclass classification of predicted bacterial sequences
-In this section, the previously extracted bacteria sequences 
+In this section, the previously extracted bacteria sequences will be classified at each taxonomic rank available in the database class `.csv` file. If the GTDB database is used these ranks will correspond to species, genus, family, order, class and phylum. The Caribou pipeline starts classification from lower (species) level and goes up in the taxonomy to be able to classify the most sequences as possible and the most specific as possible.
+
+As in the previous section, the default method used to classify the sequences is the one that was tested to be the most accurate and can be changed in the configuration file if wanted.
+
+At each taxonomic rank classification step, the identified sequences will be saved into new `hdf5` and `.npz` files so that if there is a problem with a certain step, the previous results will be kept. Each new taxonomic rank classification step classifies only the sequences that were not classified in the previous rank or whose probability of classification was not high enough (see [settings](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file#settings) section of the config file for more details).
+
+As with the previous step, the pretrained models available in this package were trained using the GTDB taxonomy representatives version 202 and can be used directly for classification of the associated taxonomic levels. Should the user want to use another database or version of the GTDB taxonomy, there will be a training step which can vary in time and computing ressources needed according to its size and the length of the k-mers used. Moreover, the accuracy of the classification depends greatly on the database used and it is recommended to use the GTDB representatives in the latest release available as described before.
 
 ## Outputs
 
@@ -89,7 +97,7 @@ The script is described on the page [R interface](https://github.com/bioinfoUQAM
 ### Simulated data
 There is a possibility of creating simulated sequencing data using the [InSilicoSeq](https://insilicoseq.readthedocs.io/en/latest/) package for python. The script can be used alone through Unix command line interface or the functions can be called from another script.
 
-## Potential upgrades in future releases
+### Potential upgrades in future releases
 * MAGs discovery using clustering methods\
 * Classification refinement\
 * Extraction of significative k-mers profile using Kevolve methods\
