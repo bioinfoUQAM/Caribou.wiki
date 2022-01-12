@@ -2,7 +2,7 @@ R wrapper functions are packed within the Caribou package.
 
 To use the R interface in an R script, the script must be imported into the working environment as follows :
 ```
-source(path/to/Caribou/Caribou/environments/R_interface/interface.R)
+source(path/to/Caribou/Caribou/supplement/R_interface.R)
 ```
 
 Then, there are 3 options available:
