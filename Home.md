@@ -1,5 +1,3 @@
-Welcome to the Caribou wiki!
-
 ## Inputs
 
 ### Preprocessing of sequenced data
