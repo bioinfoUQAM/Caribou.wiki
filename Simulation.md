@@ -1,3 +1,6 @@
+## Python environment
+To avoid conflicting versions packages, it is recomended to use a separate virtual environment to run the simulations because the InSilicoSeq package requires biopython <= 1.78 and the rest of Caribou was developped using biopython == 1.79
+
 ## Command Line Interface
 The simulation script located at `Caribou/Caribou/supplement/simulation.py` can be used in Unix command line to simulate a metagenomic sequencing dataset using the InSilicoSeq package. This is a wrapper module for using InSilicoSeq with a fasta file of genomes in input.
 For more information on the InSilicoSeq package please refer [here](https://insilicoseq.readthedocs.io/en/latest/).
