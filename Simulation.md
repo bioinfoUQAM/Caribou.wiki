@@ -12,7 +12,7 @@ pip install --no-index --upgrade pip
 pip install -r Caribou/Caribou/supplement/sim_requirements.txt
 
 # Run the simulation
-simulation.py [-h] -f FASTA -c CLASSES [-g GENOMES] [-a READS] [-t {miseq,hiseq,novaseq}] -p PREFIX
+python3 simulation.py [-h] -f FASTA -c CLASSES [-g GENOMES] [-a READS] [-t {miseq,hiseq,novaseq}] -p PREFIX
 ```
 ## Command Line Interface
 The simulation script located at `Caribou/Caribou/supplement/simulation.py` can be used in Unix command line to simulate a metagenomic sequencing dataset using the InSilicoSeq package. This is a wrapper module for using InSilicoSeq with a fasta file of genomes in input.
