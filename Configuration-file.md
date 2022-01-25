@@ -47,20 +47,12 @@ species","genus","family","order","class","phylum","domain".
 * outdir
 > String. PATH to the folder in which the output files will be saved to. New subfolders will be created in this folder depending on the options provided in the [settings] section.
 
-## [seq_rep]
-Sequences representations section. \
-Optional. Values for variables to be used to represent the sequences used later for analysis of the data.
-
-* k
-> Integer. Length of the k-mers that will be extracted to establish the profiles, defaults to 20.
-* low_var_threshold
-> Float. The variance threshold that should be used to keep significatively different k-mers in profiles, defaults to "None". \
-> This parameter should be used with `full_kmers = False` and should be located between 0 and 1.
-
 ## [settings]
 Settings section. \
 Optional. Values for various options in classification steps.
 
+* k
+> Integer. Length of the k-mers that will be extracted to establish the profiles, defaults to 20.
 * cross_validation
 > Boolean, if cross-validation statistics should be computed and saved into graphs, defaults to "True". \
 > If '1', 'yes', 'true', 'on' or 'True' are used, cross-validation will be computed. \
