@@ -52,7 +52,7 @@ Settings section. \
 Optional. Values for various options in classification steps.
 
 * k
-> Integer. Length of the k-mers that will be extracted to establish the profiles, defaults to 20.
+> Integer. Length of the k-mers that will be extracted to establish the profiles, defaults to 35.
 * cross_validation
 > Boolean, if cross-validation statistics should be computed and saved into graphs, defaults to "True". \
 > If '1', 'yes', 'true', 'on' or 'True' are used, cross-validation will be computed. \
