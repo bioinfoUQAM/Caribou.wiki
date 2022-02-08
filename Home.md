@@ -1,3 +1,5 @@
+<iframe style="border:none" width="800" height="450" src="https://whimsical.com/embed/Vt8HgmRZpv6QufiyqULDHH"></iframe>
+
 ## Inputs
 
 ### Preprocessing of sequenced data
