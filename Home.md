@@ -8,7 +8,7 @@ The Caribou analysis pipeline takes as input a `.fasta` file containing sequence
 > The quality control steps following sequencing should be done according to the type of sequencing and platform used beforehand.
 
 ### Database preparation
-The analysis pipeline was developed and tested using the GTDB representatives database available [here](https://data.gtdb.ecogenomic.org/releases/) using release 202 (latest available on 2021-06-23). This database is a currated version of the bacterial taxonomic representatives of the NCBI taxonomy database.
+The analysis pipeline was developed and tested using the [GTDB representatives database](https://data.gtdb.ecogenomic.org/releases/) using release 202 (latest available on 2021-06-23). This database is a currated version of the bacterial taxonomic representatives of the NCBI taxonomy database.
 This database can be downloaded and built using the available scripts in this package.
 > Any other database should work for training as long as the following file formats are respected : \
 > Sequences : A `.fasta` file containing the same sequence IDs as the sequences present in the class file which can be gziped or not \
