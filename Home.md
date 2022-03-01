@@ -1,3 +1,6 @@
+
+![image](https://user-images.githubusercontent.com/61320660/156250025-f7c08bd6-b15e-4e5c-9949-e9f1afe56296.png)
+
 ## Inputs
 
 ### Preprocessing of sequenced data
