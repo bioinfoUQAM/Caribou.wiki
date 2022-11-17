@@ -103,4 +103,5 @@ There is a possibility of creating simulated sequencing data using the [InSilico
 ### Potential upgrades in future releases
 * MAGs discovery using clustering methods
 * Classification refinement
-* Extraction of significative k-mers profile using Kevolve methods adapted to bacteria.
+* Extraction of significative k-mers profile using Kevolve methods adapted to bacteria or methods similar to Clark.
+* Outputs in [BIOM format](https://biom-format.org/)
