@@ -101,7 +101,9 @@ The script is described on the page [R interface](https://github.com/bioinfoUQAM
 There is a possibility of creating simulated sequencing data using the [InSilicoSeq](https://insilicoseq.readthedocs.io/en/latest/) package for python. The script can be used alone through Unix command line interface or the functions can be called from another script.
 
 ### Potential upgrades in future releases
+* Pipeline refinement using [Nextflow](https://www.nextflow.io/) or [SnakeMake](https://snakemake.readthedocs.io/en/stable/)
 * MAGs discovery using clustering methods
 * Classification refinement
 * Extraction of significative k-mers profile using Kevolve methods adapted to bacteria or methods similar to Clark.
 * Outputs in [BIOM format](https://biom-format.org/)
+* Software engineering to improve code base. For example, refactoring your code to make functions smaller and more readable, writing docstrings and tests, CI/CD workflows for automation of linting, testing, etc.
