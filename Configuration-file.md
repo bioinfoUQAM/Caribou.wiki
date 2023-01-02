@@ -82,18 +82,16 @@ Optional. Values for various options in classification steps.
 * host_extractor
 > String. Name of the classifier to be used to extract bacteria sequences, defaults to "attention" if there is a host or "onesvm" if there is no host.
 > Available options are:
-> * onesvm : A One-Class Support Vector Machine (SVM) classifier implemented in Sci-Kit Learn to used only without host
-> * linearsvm : A linear SVM classifier implemented in Sci-Kit Learn
+> * onesvm : A One-Class Support Vector Machine (SVM) classifier implemented in Scikit Learn to used only without host
+> * linearsvm : A linear SVM classifier implemented in Scikit Learn
 > * attention : A Neural Network based on Weighted Average architecture
 > * lstm : A Neural Network based on long short-term memory (LSTM) architecture
 > * deeplstm : A deep Neural Network based on LSTM architecture
 * bacteria_classifier
 > String. Name of the classifier to be used to classify bacteria sequences at each taxa ranks, defaults to "lstm_attention".
 > Available options are:
-> * ridge : A Ridge regression with SGD squared loss implemented in Sci-Kit Learn
-> * svm : A multinomial SVM classifier implemented in Sci-Kit Learn
-> * mlr : A Multiple Logistic Regression classifier implemented in Sci-Kit Learn
-> * mnb : A Multinomial Naïve Bayes classifier implemented in Sci-Kit Learn
+> * sgd : A Ridge regression with SGD squared loss implemented in Scikit Learn
+> * mnb : A Multinomial Naïve Bayes classifier implemented in Scikit Learn
 > * lstm_attention : A Neural Network based on LSTM and Attention architecture
 > * cnn : A Neural Network based on Convolution (CNN) architecture
 > * deepcnn : A deep Neural Network based on CNN architecture
@@ -105,15 +103,15 @@ Optional. Values for various options in classification steps.
 Outputs section. \
 Optional. Values for various options for outputs.
 
-* abundance_report
-> Boolean, if abundance staticstics table should be outputed, defaults to "True". \
+* mpa-style
+> Boolean, if mpa-style classification be outputed, defaults to "True". \
 > If '1', 'yes', 'true', 'on' or 'True' are used, the table will be created. \
 > If '0', 'no', 'false', 'off' or 'False' are used, the table will not be created. \
 * kronagram
 > Boolean, if the Kronagram should be outputed, defaults to "True". \
 > If '1', 'yes', 'true', 'on' or 'True' are used, the Kronagram will be created. \
 > If '0', 'no', 'false', 'off' or 'False' are used, the Kronagram will not be created. \
-* full_report
-> Boolean, if a full report table should be outputed, defaults to "True". \
+* abundance_report
+> Boolean, if an abundance report table should be outputed, defaults to "True". \
 > If '1', 'yes', 'true', 'on' or 'True' are used, the table will be created. \
 > If '0', 'no', 'false', 'off' or 'False' are used, the table will not be created. \
