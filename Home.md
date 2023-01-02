@@ -26,56 +26,44 @@ These steps are designed to be used one after the other using the `Caribou.py` w
 
 ### K-mers profile extraction
 In this section, the inputed sequences are transformed into k-mers collections profiles.
-Each k-mers of lenght k is stored into two files into the `outputs/community` folder specified by the user under the created `data` folder.
-> * An `hdf5` file containing a table of the k-mers in the columns and the sequences IDs in the rows.
+Each k-mers of lenght k is stored on disk into the `outputs/community` folder specified by the user under the created `data` folder.
+> * A profile folder containing parquet files of a k-mers profile table in tensor form and an ID column.
 > * A `.npz` file containing a numpy array of the data associated with the k-mers profile
 
-The `hdf5` file can be inspected using the command line functions packed with the [pytables package](https://www.pytables.org/index.html) using the following command to see a summary of the table:
-```
-ptdump -a /path/to/file.h5f
-```
-or using the following command to see the entire table (can be too large to read clearly by human eye if there is a lot of data)
-```
-ptdump -d /path/to/file.h5f
-``` 
-
 This step is performed on all inputed data and is necessary for further analysis.
+The pre-extracted k-mers profiles with k = 20 from the GTDB taxonomy representatives version 202 and can be used directly for classification and bacteria detection. However, for host removal, the user should extract their host's k-mers profiles. Should the user want to use another database or version of the GTDB taxonomy, there will be a k-mers extraction step which can vary in time and computing ressources needed according to its size and the length of the k-mers used.
 
 ### Binary classification of bacteria and host sequences
-Here, the extracted k-mers profiles are used to train a machine-learning model to extract the sequences that can be identified as bacteria and can be compared to a host-removal step in classical analysis pipelines.
+Here, the extracted k-mers profiles are used to train a machine learning model to extract the sequences that can be identified as bacteria and can be compared to a host-removal step in classical analysis pipelines.
 
 If host files supplied in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file) the host and bacteria sequences will be classified in this step using the default method if no other is supplied in the config file. The host sequences will be removed as well as any other sequences that cannot be classified as bacteria.
 
-If there is no host file supplied, bacterias will be identified and extracted to only keep sequences that were classified as bacteria.
+If there is no host file supplied, bacteria will be identified and extracted to only keep sequences that were classified as bacteria.
 
 The accuracy of the classification depends greatly on the database used and it is recommended to use the GTDB representatives in the latest release available as described before.
 
-The pretrained models available in this package were trained using the GTDB taxonomy representatives version 202 and can be used directly for both classification with (squash sequences) and without host. Should the user want to use another database or version of the GTDB taxonomy, there will be a training step which can vary in time and computing ressources needed according to its size and the length of the k-mers used.
+> It is possible to reuse this analysis step to train and extract other taxas for analysis if wanted (ex: fungi, virus, protists, a specific bacterial taxa, etc.). But this feature was not implemented *per se* and was not tested specifically.
 
-> It is possible to reuse this analysis step to train and extract other taxas for analysis if wanted (ex: fungi, virus, protists, a specific bacterial taxa, etc.). But this feature was not implemented _per se_ and was not tested specifically.
+At the end of this step, the k-mers profiles for sequences identified as bacteria are extracted to a new profile folder and their associated data to a new `.npz` data file to keep track of every step if needed by the user.
 
-At the end of this step, the k-mers profiles for sequences identified as bacteria are extracted to a new `hdf5` file and their associated data to a new `.npz` data file to keep track of every step if needed by the user.
-
-Any sequence classified as host or unknown in this step will be remove from the k-mers profile. If the user wants to keep this data, it must be specified in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file).
+Any sequence classified as host or unknown in this step will be remove from the k-mers profile. The k-mers profiles of the sub-datasets will be extracted but no further experiments will be performed upon.
 
 ### Multiclass classification of predicted bacterial sequences
 In this section, the previously extracted bacteria sequences will be classified at each taxonomic rank available in the database class `.csv` file. If the GTDB database is used these ranks will correspond to species, genus, family, order, class and phylum. The Caribou pipeline starts classification from lower (species) level and goes up in the taxonomy to be able to classify the most sequences as possible and the most specific as possible.
 
 As in the previous section, the default method used to classify the sequences is the one that was tested to be the most accurate and can be changed in the configuration file if wanted.
 
-At each taxonomic rank classification step, the identified sequences will be saved into new `hdf5` and `.npz` files so that if there is a problem with a certain step, the previous results will be kept. Each new taxonomic rank classification step classifies only the sequences that were not classified in the previous rank or whose probability of classification was not high enough (see [settings](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file#settings) section of the config file for more details).
-
-As with the previous step, the pretrained models available in this package were trained using the GTDB taxonomy representatives version 202 and can be used directly for classification of the associated taxonomic levels. Should the user want to use another database or version of the GTDB taxonomy, there will be a training step which can vary in time and computing ressources needed according to its size and the length of the k-mers used. Moreover, the accuracy of the classification depends greatly on the database used and it is recommended to use the GTDB representatives in the latest release available as described before.
+At each taxonomic rank classification step, the identified sequences will be saved into new profile folder and `.npz` files so that if there is a problem with a certain step, the previous results will be kept. Each new taxonomic rank classification step classifies only the sequences that were not classified in the previous rank or whose probability of classification was not high enough (see [settings](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file#settings) section of the config file for more details).
 
 ## Outputs
 
 There are 4 possible outputs following the analysis that can be inserted in the [configuration file](https://github.com/bioinfoUQAM/Caribou/wiki/Configuration-file):
 
-* Abundance statistics
-> A tabulated file `.tsv` containing the following informations :
-> * Taxon : Each taxon identified by Caribou
-> * Number of reads : The number of reads identified for each taxon
-> * Relative abundance : The relative abundance of each taxons in the original dataset
+* mpa-style file
+> A tabulated file `.tsv` similar to MetaPhlan's output containing the following informations :
+> * Taxonomy : Each taxa identified by Caribou
+> * Number of reads : The number of reads identified for each taxa
+> * Relative abundance : The relative abundance of each taxa in the original dataset
 
 * Kronagram
 > An interactive phylogenic tree in html format that can be visualized in any web browser using the [KronaTools](https://github.com/marbl/Krona/tree/master/KronaTools)\
@@ -83,10 +71,10 @@ There are 4 possible outputs following the analysis that can be inserted in the 
 > * Abundance : Number of reads associated to each identified taxon
 > * Phylogenic classification : Multiple columns corresponding to taxonomic classification
 
-* Full report
+* Abundance report
 > A tabulated file `.tsv` containing the following informations :
 > * Sequence ID : The ID of the sequences classified by Caribou
-> * Phylogenic classification : Multiple columns corresponding to taxons associated to each ID
+> * Phylogenic classification : Multiple columns corresponding to taxas associated to each ID
 
 * Summary
 > A tabulated file `.tsv` containing informations about the number of reads classified at each step and their relative abundace in the original dataset
