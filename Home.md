@@ -98,3 +98,4 @@ There is a possibility of creating simulated sequencing data using the [InSilico
 * Outputs in [BIOM format](https://biom-format.org/)
 * Outputs in [CAMI format](https://github.com/CAMI-challenge/contest_information/blob/master/file_formats/CAMI_TP_specification.mkd)
 * Software engineering to improve code base. For example, refactoring your code to make functions smaller and more readable, writing docstrings and tests, CI/CD workflows for automation of linting, testing, etc.
+* Mixture of experts ([MoE](https://github.com/drawbridge/keras-mmoe)) implementation for splitting training data into upper taxonomic level classes
