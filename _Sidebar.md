@@ -1,10 +1,10 @@
 [Wiki home](Home.md)
 
+[Installation](Installation.md)
+
 Data
 * [Building a new database](Building-database.md)
 * [Datasets](Training-&-benchmark-datasets.md)
-
-[Installation](Installation.md)
 
 Usage
 * [Configuration file](Configuration-file.md)
