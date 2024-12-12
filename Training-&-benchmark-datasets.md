@@ -87,3 +87,13 @@ Pre-trained models for the default neural network (CNN) are available in this re
 The `hdf5` files are the pretrained models that can be loaded by Caribou.
 
 The `json` files are the labels known by the models for each class and their translation into human readable format.
+
+## Dataset citation
+```
+@misc{de Montigny:2024,
+  author = {de Montigny, Nicolas and Steven W., Kembel and Abdoulaye Baniré, Diallo},
+  title = {Caribou pipeline for the alignment-free bacterial identification and classification in metagenomics sequencing data using machine learning},
+  year = {2024},
+  howpublished= {https://doi.org/10.20383/103.01160}
+} 
+```
